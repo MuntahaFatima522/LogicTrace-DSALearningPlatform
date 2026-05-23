@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{74C4DD85-EF2D-494D-8A96-E0FAF0471D21}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DSAFinalProject</RootNamespace>
+    <AssemblyName>DSAFinalProject</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.32.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.32.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.5.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.5.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZstdSharp, Version=0.8.6.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.6\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BL\DataStructure.cs" />
+    <Compile Include="BL\Feedback.cs" />
+    <Compile Include="BL\FeedbackWithReply.cs" />
+    <Compile Include="BL\LoggedInUser.cs" />
+    <Compile Include="BL\ModuleUnlockHelper.cs" />
+    <Compile Include="BL\Test.cs" />
+    <Compile Include="BL\TestResult.cs" />
+    <Compile Include="BL\User.cs" />
+    <Compile Include="BL\UserProgress.cs" />
+    <Compile Include="BL\UserRanking.cs" />
+    <Compile Include="DatabaseHelper.cs" />
+    <Compile Include="DataStructures\AdminNavigationStack.cs" />
+    <Compile Include="DataStructures\BinarySearchTree.cs" />
+    <Compile Include="DataStructures\BinaryTree.cs" />
+    <Compile Include="DataStructures\CustomArray.cs" />
+    <Compile Include="DataStructures\CustomCircularLinkedList.cs" />
+    <Compile Include="DataStructures\CustomDoublyLinkedList.cs" />
+    <Compile Include="DataStructures\CustomGraph.cs" />
+    <Compile Include="DataStructures\CustomHashTable.cs" />
+    <Compile Include="DataStructures\CustomHeap.cs" />
+    <Compile Include="DataStructures\CustomLinkedList.cs" />
+    <Compile Include="DataStructures\CustomQueue.cs" />
+    <Compile Include="DataStructures\CustomStack.cs" />
+    <Compile Include="DataStructures\NavigationNode.cs" />
+    <Compile Include="DataStructures\NavigationStack.cs" />
+    <Compile Include="AdminNavigationManager.cs" />
+    <Compile Include="DL\AuthCRUD.cs" />
+    <Compile Include="DL\DataStructureCRUD.cs" />
+    <Compile Include="DL\FeedbackCRUD.cs" />
+    <Compile Include="DL\OperationHistoryCRUD.cs" />
+    <Compile Include="DL\RankingCRUD.cs" />
+    <Compile Include="DL\TestCRUD.cs" />
+    <Compile Include="DL\TestResultCRUD.cs" />
+    <Compile Include="DL\UserCRUD.cs" />
+    <Compile Include="DL\UserProgressCRUD.cs" />
+    <Compile Include="NavigationManager.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AddFeedbackForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AddFeedbackForm.Designer.cs">
+      <DependentUpon>AddFeedbackForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AdminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AdminForm.Designer.cs">
+      <DependentUpon>AdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AlgorithmVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AlgorithmVisualizer.Designer.cs">
+      <DependentUpon>AlgorithmVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ArrayVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ArrayVisualizer.Designer.cs">
+      <DependentUpon>ArrayVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\BinarySearchTreeVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\BinarySearchTreeVisualizer.Designer.cs">
+      <DependentUpon>BinarySearchTreeVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\BinaryTreeVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\BinaryTreeVisualizer.Designer.cs">
+      <DependentUpon>BinaryTreeVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\CircularLinkedListVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\CircularLinkedListVisualizer.Designer.cs">
+      <DependentUpon>CircularLinkedListVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\DoublyLinkedListVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\DoublyLinkedListVisualizer.Designer.cs">
+      <DependentUpon>DoublyLinkedListVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ForgetPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ForgetPasswordForm.Designer.cs">
+      <DependentUpon>ForgetPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FullRankingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FullRankingForm.Designer.cs">
+      <DependentUpon>FullRankingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\GraphVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\GraphVisualizer.Designer.cs">
+      <DependentUpon>GraphVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\HashTableVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\HashTableVisualizer.Designer.cs">
+      <DependentUpon>HashTableVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\HeapVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\HeapVisualizer.Designer.cs">
+      <DependentUpon>HeapVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\LinkedListVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\LinkedListVisualizer.Designer.cs">
+      <DependentUpon>LinkedListVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ProfileForm.Designer.cs">
+      <DependentUpon>ProfileForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\QueueVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\QueueVisualizer.Designer.cs">
+      <DependentUpon>QueueVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ResultForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ResultForm.Designer.cs">
+      <DependentUpon>ResultForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SignupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SignupForm.Designer.cs">
+      <DependentUpon>SignupForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\StackVisualizer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StackVisualizer.Designer.cs">
+      <DependentUpon>StackVisualizer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\TestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\TestForm.Designer.cs">
+      <DependentUpon>TestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\UserMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\UserMenu.Designer.cs">
+      <DependentUpon>UserMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ViewMyFeedbacksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ViewMyFeedbacksForm.Designer.cs">
+      <DependentUpon>ViewMyFeedbacksForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="UI\AddFeedbackForm.resx">
+      <DependentUpon>AddFeedbackForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AdminForm.resx">
+      <DependentUpon>AdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AlgorithmVisualizer.resx">
+      <DependentUpon>AlgorithmVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ArrayVisualizer.resx">
+      <DependentUpon>ArrayVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\BinarySearchTreeVisualizer.resx">
+      <DependentUpon>BinarySearchTreeVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\BinaryTreeVisualizer.resx">
+      <DependentUpon>BinaryTreeVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\CircularLinkedListVisualizer.resx">
+      <DependentUpon>CircularLinkedListVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\DoublyLinkedListVisualizer.resx">
+      <DependentUpon>DoublyLinkedListVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ForgetPasswordForm.resx">
+      <DependentUpon>ForgetPasswordForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FullRankingForm.resx">
+      <DependentUpon>FullRankingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\GraphVisualizer.resx">
+      <DependentUpon>GraphVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\HashTableVisualizer.resx">
+      <DependentUpon>HashTableVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\HeapVisualizer.resx">
+      <DependentUpon>HeapVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\LinkedListVisualizer.resx">
+      <DependentUpon>LinkedListVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ProfileForm.resx">
+      <DependentUpon>ProfileForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\QueueVisualizer.resx">
+      <DependentUpon>QueueVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ResultForm.resx">
+      <DependentUpon>ResultForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SignupForm.resx">
+      <DependentUpon>SignupForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StackVisualizer.resx">
+      <DependentUpon>StackVisualizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\TestForm.resx">
+      <DependentUpon>TestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\UserMenu.resx">
+      <DependentUpon>UserMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ViewMyFeedbacksForm.resx">
+      <DependentUpon>ViewMyFeedbacksForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %2818%29.jpeg" />
+    <None Include="Resources\google_icon.png" />
+    <None Include="Resources\facebook_icon.png" />
+    <None Include="Resources\download %2818%291.jpeg" />
+    <None Include="Resources\download %2819%29.jpeg" />
+    <None Include="Resources\download %2820%29.jpeg" />
+    <None Include="Resources\mainbg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\username.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\password.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\email.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hide.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\view.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock icon design image.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\User-generated image.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\filled_star.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\empty_star.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Summer Mocktails %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\User_Feedback.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Screenshot 2026-01-02 140203.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\feedBack.jpeg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FeedBack.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FeedBackImage.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Logic__1_-removebg-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ChatGPT Image Jan 4, 2026, 04_29_42 PM.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ChatGPT Image Jan 4, 2026, 04_29_42 PM %28%40%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Logic__1_-removebg-preview1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Your Story - Reset Your  Access Securely.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetPass.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
